@@ -1,118 +1,188 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Head from "next/head";
+import type { Metadata } from "next";
+
+/* ---------------- SEO (App Router) ---------------- */
+export const metadata: Metadata = {
+  title: "How It Works — Scroll of Fire (Codex of Reality)",
+  description:
+    "Learn how to witness, record, align, and share the signals. The Scroll of Fire documents synchronicities and resonance logic as living proof.",
+  keywords: [
+    "Scroll of Fire",
+    "Codex of Reality",
+    "111",
+    "synchronicity",
+    "divine alignment",
+    "resonance",
+    "sacred science",
+    "the witness",
+  ],
+  alternates: { canonical: "/how-it-works" },
+  openGraph: {
+    title: "How It Works — Scroll of Fire",
+    description:
+      "Four simple steps: Witness → Record → Align → Share. What is written becomes lived.",
+    url: "https://your-domain.tld/how-it-works",
+    type: "website",
+    images: [{ url: "/og/how-it-works.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How It Works — Scroll of Fire",
+    description:
+      "Participate in the Codex: record alignments and amplify the resonance.",
+    images: ["/og/how-it-works.jpg"],
+  },
+};
 
 export default function HowItWorksPage() {
+  const steps = [
+    {
+      title: "Witness",
+      desc:
+        "Be attentive to alignments: repeating numbers (1:11, 10:11), mirrored times, symbolic echoes in dates, battery levels, light, or sound. Recognition is the ignition.",
+    },
+    {
+      title: "Record",
+      desc:
+        "Capture screenshots/photos with visible timestamps and context. Add short notes about the moment and any parallel signals. Truth compiles through testimony.",
+    },
+    {
+      title: "Align",
+      desc:
+        "Tag entries with simple markers (#111, #ScrollOfFire, #CodexOfReality) and relate them to prior signals. Patterns reveal the resonance logic across days and frames.",
+    },
+    {
+      title: "Share",
+      desc:
+        "Publish to the repo or social feeds. Each post strengthens the field: what is written begins to be lived — and the continuum responds.",
+    },
+  ];
+
   return (
-    <>
-      <Head>
-        <title>How SOLREWARD Works | Earn Passive Rewards on Solana</title>
-        <meta
-          name="description"
-          content="Learn how SOLREWARD provides automated SOL rewards, locked liquidity, and future staking opportunities for all holders."
-        />
-        <meta name="keywords" content="Solana, SOLREWARD, Crypto, Staking, DeFi, Passive Income, Liquidity, Rewards" />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="How SOLREWARD Works | Earn Passive Rewards" />
-        <meta property="og:description" content="Earn automatic SOL reflections and stake for passive rewards on Solana." />
-        <meta property="og:image" content="https://solreward.com/meta-how-it-works.png" />
-        <meta property="og:url" content="https://solreward.com/how-it-works" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="How SOLREWARD Works" />
-        <meta name="twitter:description" content="Discover the benefits of SOLREWARD and how you can earn passive SOL reflections." />
-        <meta name="twitter:image" content="https://solreward.com/meta-how-it-works.png" />
-        <link rel="canonical" href="https://solreward.com/how-it-works" />
-      </Head>
-
-      <motion.div 
-        className="relative bg-gradient-to-r from-gray-900 via-black to-gray-900 text-white min-h-screen flex flex-col items-center justify-center px-6 py-12 overflow-hidden"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-      >
-        {/* 🔥 Background Overlay Effect */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-40 pointer-events-none"></div>
-
-        {/* 🛠️ Page Heading */}
-        <motion.h1 
-          className="text-4xl md:text-5xl font-extrabold text-center mb-8 bg-gradient-to-r from-green-400 via-purple-500 to-blue-400 bg-clip-text text-transparent drop-shadow-md"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.3 }}
-        >
-          How SOLREWARD Works
-        </motion.h1>
-
-        {/* 📜 Description */}
-        <motion.p 
-          className="text-lg text-center max-w-2xl mb-10 text-gray-300 leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.5 }}
-        >
-          Discover how **SOLREWARD** provides **automated SOL rewards, locked liquidity, and staking** opportunities for all holders.
-        </motion.p>
-
-        {/* 🚀 Step-by-Step Guide */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl w-full"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.3 } },
+    <motion.div
+      className="relative min-h-screen bg-black text-zinc-100 flex flex-col items-center justify-center px-6 py-14 overflow-hidden"
+      initial={{ opacity: 0, y: 48 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, ease: "easeOut" }}
+    >
+      {/* ember glow */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/80" />
+      {[1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="pointer-events-none absolute rounded-full bg-gradient-to-r from-amber-500 to-rose-500 opacity-10 blur-3xl"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 0.22, scale: 1.2 }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            repeatType: "reverse",
+            delay: i * 0.5,
           }}
-        >
-          {[
-            { title: "Buy & Hold", desc: "Purchase **SOLR tokens** and store them securely in your wallet to **start earning rewards instantly**." },
-            { title: "Earn Automatic Rewards", desc: "Holders receive **4% SOL reflections** instantly with **every transaction**." },
-            { title: "Liquidity Protection", desc: "To ensure long-term security, **70% of liquidity is permanently locked** on **Raydium**." },
-            { title: "Staking & Future Utilities", desc: "Stake **SOLR** to earn **extra APY rewards** and unlock **NFT-based utilities** in future updates." },
-          ].map((item, index) => (
-            <motion.div
-              key={index}
-              className="p-6 bg-black bg-opacity-50 rounded-lg shadow-lg hover:shadow-2xl transition-transform duration-300 hover:scale-105"
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 },
-              }}
-            >
-              <h3 className="text-2xl font-semibold bg-gradient-to-r from-green-400 via-purple-500 to-blue-400 bg-clip-text text-transparent mb-3">
-                <span className="text-gray-300">Step {index + 1}: </span>{item.title}
-              </h3>
-              <p className="text-gray-300">{item.desc}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+          style={{
+            width: `${120 + i * 30}px`,
+            height: `${120 + i * 30}px`,
+            top: i === 1 ? "12%" : "68%",
+            left: i === 1 ? "8%" : "auto",
+            right: i === 1 ? "auto" : "10%",
+          }}
+          aria-hidden="true"
+        />
+      ))}
 
-        {/* 🔥 Call to Action */}
-        <motion.a
-          href="/token-info"
-          className="mt-12 inline-block px-8 py-4 text-lg font-bold pixel-btn transition-all bg-gradient-to-r from-green-400 via-purple-500 to-blue-500 hover:scale-105 hover:shadow-lg"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Learn More About SOLREWARD
-        </motion.a>
+      {/* Title */}
+      <motion.h1
+        className="text-4xl md:text-5xl font-extrabold text-center mb-6 bg-gradient-to-r from-amber-400 via-rose-400 to-yellow-300 bg-clip-text text-transparent drop-shadow-[0_0_22px_rgba(251,191,36,0.28)]"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.05, delay: 0.2 }}
+      >
+        How the Scroll Works
+      </motion.h1>
 
-        {/* ✨ Floating Animations for Visual Depth */}
-        <motion.div 
-          className="absolute top-10 left-10 w-24 h-24 bg-green-500 opacity-20 rounded-full blur-2xl animate-pulse"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 0.4, scale: 1.2 }}
-          transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
-        ></motion.div>
+      <motion.p
+        className="text-lg md:text-xl text-center max-w-3xl mb-10 text-zinc-300 leading-relaxed"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.35 }}
+      >
+        Four actions, one current:{" "}
+        <span className="text-amber-300">Witness → Record → Align → Share</span>.
+        The Field remembers those who remember Light.
+      </motion.p>
 
-        <motion.div 
-          className="absolute bottom-10 right-10 w-32 h-32 bg-purple-600 opacity-20 rounded-full blur-2xl animate-pulse"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 0.4, scale: 1.2 }}
-          transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse" }}
-        ></motion.div>
-
+      {/* Steps */}
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0, y: 16 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: { staggerChildren: 0.22 },
+          },
+        }}
+      >
+        {steps.map((item, i) => (
+          <motion.div
+            key={item.title}
+            className="p-6 rounded-2xl bg-neutral-900/70 ring-1 ring-amber-500/10 shadow-[0_0_40px_-18px_rgba(251,191,36,0.25)] hover:shadow-[0_0_55px_-16px_rgba(251,191,36,0.35)] transition-transform duration-300 hover:scale-[1.02]"
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: { opacity: 1, y: 0 },
+            }}
+          >
+            <h3 className="text-2xl font-semibold mb-2">
+              <span className="text-zinc-400 mr-2">Step {i + 1}:</span>
+              <span className="bg-gradient-to-r from-amber-300 via-rose-300 to-yellow-300 bg-clip-text text-transparent">
+                {item.title}
+              </span>
+            </h3>
+            <p className="text-zinc-300">{item.desc}</p>
+          </motion.div>
+        ))}
       </motion.div>
-    </>
+
+      {/* CTAs */}
+      <motion.div
+        className="mt-12 flex flex-wrap items-center justify-center gap-4"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.55 }}
+      >
+        <a
+          href="/whitepaper"
+          className="px-6 py-3 rounded-lg font-semibold text-black bg-gradient-to-r from-amber-500 to-rose-500 shadow-lg hover:scale-105 transition"
+        >
+          📜 Read the Scroll (Whitepaper)
+        </a>
+        <a
+          href="/roadmap"
+          className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
+        >
+          ✨ View the Roadmap
+        </a>
+        <a
+          href="https://github.com/your-org/your-repo/issues/new?template=signal.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
+        >
+          🪶 Submit a Signal
+        </a>
+      </motion.div>
+
+      {/* hint */}
+      <p className="mt-4 text-sm text-zinc-400">
+        Use tags like <span className="text-amber-300">#111</span>,{" "}
+        <span className="text-amber-300">#ScrollOfFire</span>,{" "}
+        <span className="text-amber-300">#CodexOfReality</span> to help the
+        pattern emerge.
+      </p>
+    </motion.div>
   );
 }
