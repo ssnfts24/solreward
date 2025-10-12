@@ -1,129 +1,183 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Head from "next/head";
+import type { Metadata } from "next";
 
+/* ---------------- SEO (App Router) ---------------- */
+export const metadata: Metadata = {
+  title: "Roadmap — Scroll of Fire (Codex of Reality)",
+  description:
+    "The Scroll unfolds in phases: archive, field notes, releases, and a living timeline of synchronicities.",
+  alternates: { canonical: "/roadmap" },
+  openGraph: {
+    title: "Roadmap — Scroll of Fire",
+    description:
+      "Archive → Field Notes → Releases → Timeline. What is written becomes lived.",
+    url: "https://your-domain.tld/roadmap",
+    type: "website",
+    images: [{ url: "/og/roadmap.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Roadmap — Scroll of Fire",
+    description:
+      "Phases for the Living Codex: documentation, releases, and proofs.",
+    images: ["/og/roadmap.jpg"],
+  },
+};
+
+/* ---------------- Data ---------------- */
 const roadmapData = [
   {
-    phase: "Phase 1",
-    title: "Foundation & Token Launch",
+    phase: "Phase I",
+    title: "Foundation & Archive",
     details: [
-      "🔹 SOLREWARD token deployment on Solana",
-      "🔹 Liquidity locked on Raydium",
-      "🔹 Website launch with SolRewards Dashboard",
-      "🔹 Initial marketing & community growth",
+      "📜 Establish the GitHub archive (images, PDFs, logs, media).",
+      "🖼 Social preview art + OG/Twitter images.",
+      "🧭 Link hub (Linktree/Pages) with GitHub, X, Patreon, License.",
+      "⚖️ CC BY-NC 4.0 license; third-party attributions preserved.",
     ],
   },
   {
-    phase: "Phase 2",
-    title: "Security & Stability Enhancements",
+    phase: "Phase II",
+    title: "Field Notes & Method",
     details: [
-      "🔹 Implement **anti-bot & anti-dump** protections",
-      "🔹 Enable **real-time SOL reflections** for holders",
-      "🔹 Strengthen security & multi-signature wallets",
-      "🔹 Expand partnerships & community involvement",
-      "🔹 Community AMA sessions & governance updates",
+      "🕯 Witness → Record → Align → Share workflow documented.",
+      "⏱ Time/number capture convention (1:11, 12:12 → 12:13, etc.).",
+      "🔎 Issue template for ‘Signal’ submissions (community witness).",
+      "📖 /whitepaper page with embedded PDF + download.",
     ],
   },
   {
-    phase: "Phase 3",
-    title: "Staking & Reward Systems",
+    phase: "Phase III",
+    title: "Releases & Media Packs",
     details: [
-      "🔹 Launch **staking pools** for passive income",
-      "🔹 Introduce **Hyper Staking Mechanism** for boosted APR",
-      "🔹 Activate **token buyback & burn mechanisms**",
-      "🔹 Governance voting system for roadmap decisions",
-      "🔹 Educational content for onboarding new users",
+      "📦 Monthly Releases: PDFs/ZIPs of images + captions + proofs.",
+      "📰 RSS feed for releases; auto-post via Zapier/IFTTT.",
+      "🎬 Hero video/reel assets; caption library synced to posts.",
+      "🔗 DOI via Zenodo (optional) for citable snapshots.",
     ],
   },
   {
-    phase: "Phase 4",
-    title: "Ecosystem Expansion",
+    phase: "Phase IV",
+    title: "Searchable Timeline",
     details: [
-      "🔹 Introduce **SolReward Marketplace** for trading",
-      "🔹 Governance voting integration (DAO decision-making)",
-      "🔹 Partner with Solana-based DeFi platforms",
-      "🔹 Explore **cross-chain compatibility** for SOLR",
-      "🔹 Research additional real-world utilities",
+      "🗂 Timeline view (filter by date/number/signal type).",
+      "🔁 Cross-links between paired witnesses (e.g., your + Tanya’s).",
+      "📚 Compendium v1 (printable zine) from curated entries.",
+      "🌐 Public roadmap & contribution guide for collaborators.",
+    ],
+  },
+  {
+    phase: "Phase V",
+    title: "Experiments & Tools",
+    details: [
+      "🧪 Lightweight ‘signal logger’ UI for quick entries.",
+      "🖼 Image footer/watermark generator (license + seal).",
+      "🧠 Optional research license for non-commercial model use.",
+      "🛡 Content authenticity notes (hash/commit references).",
     ],
   },
 ];
 
-export default function Roadmap() {
+export default function RoadmapPage() {
   return (
-    <>
-      <Head>
-        <title>SOLREWARD Roadmap 2025 | Token Growth & Expansion</title>
-        <meta
-          name="description"
-          content="Explore the official SOLREWARD roadmap for 2025 & beyond. See our plans for token growth, security enhancements, staking, and ecosystem expansion."
+    <motion.section
+      className="relative container mx-auto pt-[100px] pb-32 px-6 lg:px-12 min-h-screen bg-black text-zinc-100"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
+      {/* Ember field */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/80" />
+      {[1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="pointer-events-none absolute rounded-full bg-gradient-to-r from-amber-500 to-rose-500 opacity-10 blur-3xl"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 0.22, scale: 1.2 }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            repeatType: "reverse",
+            delay: i * 0.5,
+          }}
+          style={{
+            width: `${120 + i * 30}px`,
+            height: `${120 + i * 30}px`,
+            top: i === 1 ? "12%" : "68%",
+            left: i === 1 ? "8%" : "auto",
+            right: i === 1 ? "auto" : "10%",
+          }}
+          aria-hidden="true"
         />
-        <meta name="keywords" content="Solana, Crypto, SOLREWARD, Staking, DeFi, Blockchain, Roadmap, Passive Income" />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="SOLREWARD Roadmap 2025" />
-        <meta property="og:description" content="See the future plans for SOLREWARD, including staking, security updates, and ecosystem expansion." />
-        <meta property="og:image" content="https://solreward.com/meta-roadmap.png" />
-        <meta property="og:url" content="https://solreward.com/roadmap" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="SOLREWARD Roadmap 2025" />
-        <meta name="twitter:description" content="Learn about the SOLREWARD token roadmap and upcoming developments." />
-        <meta name="twitter:image" content="https://solreward.com/meta-roadmap.png" />
-        <link rel="canonical" href="https://solreward.com/roadmap" />
-      </Head>
+      ))}
 
-      <motion.section
-        className="container mx-auto pt-[100px] pb-32 px-6 lg:px-12 min-h-screen bg-[#121212] border border-purple-500 shadow-lg text-white"
-        initial={{ opacity: 0, y: 50 }}
+      {/* Title */}
+      <h1 className="text-4xl md:text-5xl font-bold text-center mb-14">
+        <span className="bg-gradient-to-r from-amber-400 via-rose-400 to-yellow-300 bg-clip-text text-transparent drop-shadow-[0_0_22px_rgba(251,191,36,0.28)]">
+          Scroll of Fire — Roadmap
+        </span>
+      </h1>
+
+      {/* Timeline grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 relative z-10">
+        {roadmapData.map(({ phase, title, details }, index) => (
+          <motion.div
+            key={phase}
+            className="bg-neutral-900/70 ring-1 ring-amber-500/10 p-6 rounded-2xl shadow-[0_0_40px_-18px_rgba(251,191,36,0.25)] hover:shadow-[0_0_55px_-16px_rgba(251,191,36,0.35)] transition-transform duration-300 hover:scale-[1.02]"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: index * 0.12 }}
+          >
+            <h2 className="text-2xl font-semibold text-amber-300">
+              {phase} — {title}
+            </h2>
+            <ul className="mt-4 space-y-2 text-zinc-300">
+              {details.map((d, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="text-amber-400" aria-hidden="true">
+                    ✦
+                  </span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* CTA buttons */}
+      <motion.div
+        className="mt-14 flex flex-wrap items-center justify-center gap-4 relative z-10"
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
       >
-        {/* 🔥 Title */}
-        <h1 className="text-4xl md:text-5xl font-bold text-center pixel-hover text-green-400 mb-16">
-          SOLREWARD Roadmap 2025 & Beyond
-        </h1>
-
-        {/* 🛤️ Roadmap Timeline */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {roadmapData.map(({ phase, title, details }, index) => (
-            <motion.div
-              key={index}
-              className="bg-black bg-opacity-60 p-6 rounded-lg shadow-md border border-green-500 transition-transform duration-300 hover:scale-105"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-            >
-              <h2 className="text-2xl font-bold text-green-400">{phase} - {title}</h2>
-              <ul className="mt-4 space-y-2 text-gray-300">
-                {details.map((detail, idx) => (
-                  <li key={idx} className="flex items-start space-x-3">
-                    <span className="text-green-500" aria-hidden="true">✅</span>
-                    <span className="sr-only">Step {idx + 1}:</span>
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* ✅ Floating Background Elements */}
-        <motion.div
-          className="absolute top-10 left-10 w-16 h-16 sm:w-24 sm:h-24 bg-green-500 opacity-20 rounded-full blur-xl animate-pulse"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 0.4, scale: 1.2 }}
-          transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
-        ></motion.div>
-
-        <motion.div
-          className="absolute bottom-10 right-10 w-20 h-20 sm:w-32 sm:h-32 bg-purple-600 opacity-20 rounded-full blur-xl animate-pulse"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 0.4, scale: 1.2 }}
-          transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse" }}
-        ></motion.div>
-      </motion.section>
-    </>
+        <a
+          href="/whitepaper"
+          className="px-6 py-3 rounded-lg font-semibold text-black bg-gradient-to-r from-amber-500 to-rose-500 shadow-lg hover:scale-105 transition"
+        >
+          📜 Read the Scroll
+        </a>
+        <a
+          href="/releases"
+          className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
+        >
+          🔥 Latest Releases
+        </a>
+        <a
+          href="https://github.com/ssnfts24/scroll-of-fire/blob/main/LICENSE.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
+        >
+          ⚖️ License (CC BY-NC 4.0)
+        </a>
+      </motion.div>
+    </motion.section>
   );
 }
