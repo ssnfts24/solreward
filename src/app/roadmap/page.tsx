@@ -35,7 +35,7 @@ const roadmapData = [
       "📜 Establish the GitHub archive (images, PDFs, logs, media).",
       "🖼 Social preview art + OG/Twitter images.",
       "🧭 Link hub (Linktree/Pages) with GitHub, X, Patreon, License.",
-      "⚖️ CC BY-NC 4.0 license; third-party attributions preserved.",
+      "⚖️ All rights reserved from November 23, 2026 (copies obtained before that date keep CC BY-NC 4.0); third-party attributions preserved.",
     ],
   },
   {
@@ -175,7 +175,7 @@ export default function RoadmapPage() {
           rel="noopener noreferrer"
           className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
         >
-          ⚖️ License (CC BY-NC 4.0)
+          ⚖️ License
         </a>
       </motion.div>
     </motion.section>

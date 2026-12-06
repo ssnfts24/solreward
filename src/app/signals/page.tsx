@@ -63,7 +63,7 @@ export default function SignalIndexPage() {
       title: "Attribution & Source",
       value: "License, authorship, third-party works",
       desc:
-        "Compilation © Aaron Laird. Works by Christopher W. Copeland and others remain their own. All use follows CC BY-NC 4.0.",
+        "Compilation © Aaron Laird. Works by Christopher W. Copeland and others remain their own. All use follows the licence in the Codex repository's LICENSE.md (all rights reserved from November 23, 2026; copies obtained before that date keep CC BY-NC 4.0).",
     },
   ];
 
@@ -185,7 +185,7 @@ export default function SignalIndexPage() {
           rel="noopener noreferrer"
           className="px-6 py-3 rounded-lg font-medium bg-neutral-800 border border-amber-500/20 hover:border-amber-500/40 hover:bg-neutral-900 transition"
         >
-          ⚖️ License (CC BY-NC 4.0)
+          ⚖️ License
         </a>
         <a
           href="https://www.patreon.com/cw/ScrollofFireCodexofReality/join"
